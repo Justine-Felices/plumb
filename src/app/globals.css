@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #102a43;
+  --blue: #087ebd;
+  --orange: #f28c28;
+  --white: #ffffff;
+  --soft: #f4f7fa;
+  --charcoal: #263238;
+  --muted: #546e7a;
+  --border: #d9e2ec;
+  --background: var(--white);
+  --foreground: var(--charcoal);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-blue: var(--blue);
+  --color-orange: var(--orange);
+  --color-soft: var(--soft);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--blue) 25%, white);
+  color: var(--navy);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@keyframes flow-drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fade-up 0.7s ease-out 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.7s ease-out 0.24s both;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-out infinite;
+}
+
+.hero-flow {
+  background-size: 200% 200%;
+  animation: flow-drift 18s ease-in-out infinite alternate;
+}
+
+.image-placeholder {
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--navy) 92%, black),
+      color-mix(in srgb, var(--blue) 55%, var(--navy))
+    ),
+    radial-gradient(
+      circle at 20% 20%,
+      color-mix(in srgb, white 18%, transparent),
+      transparent 45%
+    ),
+    repeating-linear-gradient(
+      -32deg,
+      transparent,
+      transparent 14px,
+      color-mix(in srgb, white 6%, transparent) 14px,
+      color-mix(in srgb, white 6%, transparent) 15px
+    );
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
