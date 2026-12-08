@@ -54,7 +54,7 @@ export function WhyChooseUs() {
         <SectionHeading
           align="center"
           eyebrow="Why Choose Us"
-          title="Why Choose Drain Blocking Specialist?"
+          title="Why Choose Drain Blockage Specialist?"
           description="A clear, customer-focused approach to plumbing and drainage support across Kuala Lumpur and Selangor."
         />
 

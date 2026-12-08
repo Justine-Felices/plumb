@@ -1,16 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { business } from "@/data/business";
 
 export function AboutPreview() {
   return (
     <section id="about" className="bg-soft py-16 sm:py-20">
       <div className="section-shell grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <div
-          className="image-placeholder relative min-h-[280px] overflow-hidden rounded-xl sm:min-h-[360px]"
-          role="img"
-          aria-label="Placeholder for Drain Blocking Specialist plumbing work photo"
-        >
+        <div className="relative min-h-[280px] overflow-hidden rounded-xl sm:min-h-[360px]">
+          <Image
+            src="/images/about-plumbing.jpg"
+            alt={`${business.name} plumber working on drain pipes`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-center"
+          />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(16,42,67,0.72))]" />
           <div className="absolute bottom-0 left-0 p-6 text-white">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">
@@ -26,7 +31,7 @@ export function AboutPreview() {
           <SectionHeading
             eyebrow="About Us"
             title="Your Trusted Plumbing & Drainage Specialists"
-            description="Drain Blocking Specialist helps residential and commercial customers resolve blocked drains, clogged pipes, leaking plumbing systems, toilet problems, and drainage issues with reliable and efficient service."
+            description={`${business.name} helps residential and commercial customers resolve blocked drains, clogged pipes, leaking plumbing systems, toilet problems, and drainage issues with reliable and efficient service.`}
           />
           <p className="mt-5 text-base leading-relaxed text-muted">
             From everyday unblocking to high-pressure water jetting and plumbing

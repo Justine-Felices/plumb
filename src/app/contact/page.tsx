@@ -6,7 +6,7 @@ import { PageHero } from "@/components/ui/PageHero";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Drain Blocking Specialist by phone, WhatsApp, email, or inquiry form for plumbing and drainage assistance in Kuala Lumpur and Selangor.",
+    "Contact Drain Blockage Specialist by phone, WhatsApp, email, or inquiry form for plumbing and drainage assistance in Kuala Lumpur and Selangor.",
 };
 
 export default function ContactPage() {

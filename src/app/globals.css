@@ -69,10 +69,10 @@ h4 {
 @keyframes soft-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 45%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 22%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 14px transparent;
+    box-shadow: 0 0 0 10px transparent;
   }
 }
 
@@ -98,7 +98,7 @@ h4 {
 }
 
 .animate-soft-pulse {
-  animation: soft-pulse 2.4s ease-out infinite;
+  animation: soft-pulse 3.6s ease-out infinite;
 }
 
 .hero-flow {

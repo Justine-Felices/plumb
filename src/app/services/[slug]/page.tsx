@@ -81,7 +81,7 @@ export default async function ServiceDetailPage({
           <aside className="h-fit border border-border bg-soft p-6 sm:p-8">
             <h3 className="text-xl font-bold text-navy">Need this service?</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Contact Drain Blocking Specialist for {service.title.toLowerCase()}{" "}
+              Contact Drain Blockage Specialist for {service.title.toLowerCase()}{" "}
               across Kuala Lumpur and Selangor. Available 24/7 for plumbing
               emergencies.
             </p>

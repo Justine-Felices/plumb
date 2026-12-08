@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, Phone, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -38,12 +39,22 @@ export function Header() {
       }`}
     >
       <div className="section-shell flex h-16 items-center justify-between gap-4 lg:h-20">
-        <Link href="/" className="group min-w-0">
-          <span className="block truncate text-base font-bold tracking-tight text-navy sm:text-lg">
-            Drain Blocking Specialist
-          </span>
-          <span className="block text-xs font-medium text-blue transition group-hover:text-orange sm:text-sm">
-            {business.tagline}
+        <Link href="/" className="group flex min-w-0 items-center gap-3">
+          <Image
+            src="/logo.png"
+            alt={`${business.name} logo`}
+            width={56}
+            height={56}
+            className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12 lg:h-14 lg:w-14"
+            priority
+          />
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-bold tracking-tight text-navy sm:text-base lg:text-lg">
+              {business.name}
+            </span>
+            <span className="block text-xs font-medium text-blue transition group-hover:text-orange sm:text-sm">
+              {business.tagline}
+            </span>
           </span>
         </Link>
 

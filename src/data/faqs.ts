@@ -7,7 +7,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Do you provide 24/7 emergency plumbing services?",
     answer:
-      "Yes. Drain Blocking Specialist is available Monday to Sunday for plumbing and drainage emergencies across Kuala Lumpur and Selangor. Call or WhatsApp us anytime for urgent assistance.",
+      "Yes. Drain Blockage Specialist is available Monday to Sunday for plumbing and drainage emergencies across Kuala Lumpur and Selangor. Call or WhatsApp us anytime for urgent assistance.",
   },
   {
     question: "Do you handle blocked kitchen sinks?",

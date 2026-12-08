@@ -1,4 +1,5 @@
 import { MessageCircle, Phone } from "lucide-react";
+import Image from "next/image";
 import { business } from "@/data/business";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import {
@@ -9,8 +10,13 @@ import {
 export function Hero() {
   return (
     <section className="relative isolate min-h-[calc(100svh-5rem)] overflow-hidden">
-      <div
-        className="hero-flow absolute inset-0 image-placeholder"
+      <Image
+        src="/images/hero-plumbing.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
         aria-hidden="true"
       />
       <div

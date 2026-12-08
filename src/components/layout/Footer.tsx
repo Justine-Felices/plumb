@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone, Share2 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { business, navLinks } from "@/data/business";
 import { serviceAreas } from "@/data/service-areas";
@@ -13,7 +14,14 @@ export function Footer() {
     <footer className="bg-navy text-white">
       <div className="section-shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
-          <p className="text-lg font-bold">{business.name}</p>
+          <Image
+            src="/logo.png"
+            alt={`${business.name} logo`}
+            width={72}
+            height={72}
+            className="h-16 w-16 object-contain"
+          />
+          <p className="mt-4 text-lg font-bold">{business.name}</p>
           <p className="mt-1 text-sm font-medium text-orange">{business.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-white/75">
             {business.shortDescription}

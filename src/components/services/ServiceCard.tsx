@@ -1,11 +1,7 @@
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ServiceIcon } from "@/components/icons/ServiceIcon";
 import type { ServiceCategory } from "@/data/services";
-import {
-  buildWhatsAppUrl,
-  serviceInquiryMessage,
-} from "@/lib/whatsapp";
 
 type ServiceCardProps = {
   service: ServiceCategory;
@@ -34,24 +30,13 @@ export function ServiceCard({ service, showItems = false }: ServiceCardProps) {
         </ul>
       ) : null}
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Link
-          href={`/services/${service.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition hover:text-navy"
-        >
-          Learn More
-          <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-        </Link>
-        <a
-          href={buildWhatsAppUrl(serviceInquiryMessage(service.title))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-semibold text-navy transition hover:border-blue hover:text-blue"
-        >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          WhatsApp Inquiry
-        </a>
-      </div>
+      <Link
+        href={`/services/${service.slug}`}
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition hover:text-navy"
+      >
+        Learn More
+        <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+      </Link>
     </article>
   );
 }

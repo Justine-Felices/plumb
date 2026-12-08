@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { EmergencyCTA } from "@/components/sections/EmergencyCTA";
 import { PageHero } from "@/components/ui/PageHero";
@@ -6,8 +7,7 @@ import { business } from "@/data/business";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description:
-    "Learn about Drain Blocking Specialist, a plumbing and drainage company serving Kuala Lumpur and Selangor with 24/7 emergency support.",
+  description: `Learn about ${business.name}, a plumbing and drainage company serving Kuala Lumpur and Selangor with 24/7 emergency support.`,
 };
 
 const focusPoints = [
@@ -30,11 +30,14 @@ export default function AboutPage() {
 
       <section className="bg-white py-16 sm:py-20">
         <div className="section-shell grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div
-            className="image-placeholder relative min-h-[300px] overflow-hidden rounded-xl sm:min-h-[420px]"
-            role="img"
-            aria-label="Placeholder for Drain Blocking Specialist company photo"
-          >
+          <div className="relative min-h-[300px] overflow-hidden rounded-xl sm:min-h-[420px]">
+            <Image
+              src="/images/about-plumbing.jpg"
+              alt={`${business.name} technician providing plumbing service`}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-center"
+            />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(16,42,67,0.75))]" />
             <div className="absolute bottom-0 p-6 text-white">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">

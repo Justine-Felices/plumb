@@ -7,7 +7,7 @@ import { serviceCategories } from "@/data/services";
 export const metadata: Metadata = {
   title: "Our Services",
   description:
-    "Explore drain unblocking, high-pressure water jetting, plumbing repairs, bathroom plumbing, sewer services, and installation work from Drain Blocking Specialist.",
+    "Explore drain unblocking, high-pressure water jetting, plumbing repairs, bathroom plumbing, sewer services, and installation work from Drain Blockage Specialist.",
 };
 
 export default function ServicesPage() {

@@ -47,7 +47,7 @@ export function ContactSection() {
             <ContactItem
               icon={Share2}
               label="Facebook"
-              value="Drain Blocking Specialist"
+              value="Drain Blockage Specialist"
               href={business.facebook}
               external
             />

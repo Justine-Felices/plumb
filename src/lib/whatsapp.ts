@@ -8,7 +8,7 @@ export function defaultInquiryMessage(
   location = "____",
   need = "____",
 ): string {
-  return `Hello Drain Blocking Specialist, I would like to inquire about your plumbing services. My location is ${location} and I need assistance with ${need}.`;
+  return `Hello ${business.name}, I would like to inquire about your plumbing services. My location is ${location} and I need assistance with ${need}.`;
 }
 
 export function serviceInquiryMessage(serviceTitle: string): string {
@@ -27,7 +27,7 @@ export function formInquiryMessage(input: {
     ? `\nEmail: ${input.email.trim()}`
     : "";
 
-  return `Hello Drain Blocking Specialist, I would like to submit a plumbing inquiry.
+  return `Hello ${business.name}, I would like to submit a plumbing inquiry.
 
 Name: ${input.fullName}
 Phone: ${input.phone}${emailLine}

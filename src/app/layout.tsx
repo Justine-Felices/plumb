@@ -18,23 +18,24 @@ const body = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default:
-      "Drain Blocking Specialist | 24/7 Plumbing & Drain Services Kuala Lumpur",
+    default: `${business.name} | 24/7 Plumbing & Drain Services Kuala Lumpur`,
     template: `%s | ${business.name}`,
   },
-  description:
-    "Professional drain unblocking, plumbing repairs, and high-pressure water jetting in Kuala Lumpur and Selangor. Contact Drain Blocking Specialist for 24/7 emergency plumbing assistance.",
+  description: `Professional drain unblocking, plumbing repairs, and high-pressure water jetting in Kuala Lumpur and Selangor. Contact ${business.name} for 24/7 emergency plumbing assistance.`,
   keywords: [
     "plumbing Kuala Lumpur",
     "drain unblocking Selangor",
     "blocked drain KL",
     "emergency plumber Malaysia",
     "high-pressure water jetting",
-    "Drain Blocking Specialist",
+    business.name,
   ],
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    apple: [{ url: "/logo.png", type: "image/png" }],
+  },
   openGraph: {
-    title:
-      "Drain Blocking Specialist | 24/7 Plumbing & Drain Services Kuala Lumpur",
+    title: `${business.name} | 24/7 Plumbing & Drain Services Kuala Lumpur`,
     description:
       "Professional drain unblocking, plumbing repairs, and high-pressure water jetting across Kuala Lumpur and Selangor.",
     locale: "en_MY",

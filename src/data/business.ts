@@ -1,8 +1,8 @@
 export const business = {
-  name: "Drain Blocking Specialist",
+  name: "Drain Blockage Specialist",
   tagline: "Blockage Out. Flow Restored.",
   description:
-    "Drain Blocking Specialist provides professional plumbing, drain unblocking, high-pressure water jetting, and drainage maintenance services across Kuala Lumpur and surrounding areas in Selangor, Malaysia.",
+    "Drain Blockage Specialist provides professional plumbing, drain unblocking, high-pressure water jetting, and drainage maintenance services across Kuala Lumpur and surrounding areas in Selangor, Malaysia.",
   shortDescription:
     "Professional plumbing and drainage solutions for homes and businesses across Kuala Lumpur and Selangor.",
   phoneDisplay: "+60 18-368 1540",
