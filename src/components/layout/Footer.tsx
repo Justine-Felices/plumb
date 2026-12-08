@@ -126,7 +126,12 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="section-shell flex flex-col gap-2 py-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {business.name}. All rights reserved.</p>
+          <p>
+            © 2026 {business.name}. All rights reserved.{" "}
+            <Link href="/privacy" className="underline-offset-2 hover:text-white hover:underline">
+              Privacy Notice
+            </Link>
+          </p>
           <p>{business.hours}</p>
         </div>
       </div>

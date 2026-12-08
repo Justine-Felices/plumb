@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { serviceOptions } from "@/data/services";
 import {
-  buildWhatsAppUrl,
-  formInquiryMessage,
-} from "@/lib/whatsapp";
+  submitInquiry,
+  type InquiryPayload,
+} from "@/app/actions/submit-inquiry";
+import { serviceOptions } from "@/data/services";
 
 type FormState = {
   fullName: string;
@@ -14,6 +15,7 @@ type FormState = {
   serviceRequired: string;
   location: string;
   description: string;
+  website: string;
 };
 
 const initialState: FormState = {
@@ -23,17 +25,22 @@ const initialState: FormState = {
   serviceRequired: "",
   location: "",
   description: "",
+  website: "",
 };
 
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(initialState);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>(
-    {},
-  );
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof InquiryPayload, string>>
+  >({});
   const [status, setStatus] = useState<string | null>(null);
+  const [statusTone, setStatusTone] = useState<"neutral" | "success" | "error">(
+    "neutral",
+  );
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function validate(values: FormState) {
-    const nextErrors: Partial<Record<keyof FormState, string>> = {};
+    const nextErrors: Partial<Record<keyof InquiryPayload, string>> = {};
 
     if (!values.fullName.trim()) {
       nextErrors.fullName = "Please enter your full name.";
@@ -60,31 +67,53 @@ export function ContactForm() {
     return nextErrors;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus(null);
+    setStatusTone("neutral");
 
     const nextErrors = validate(form);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
+      setStatusTone("error");
       setStatus("Please correct the highlighted fields, then try again.");
       return;
     }
 
-    const message = formInquiryMessage({
-      fullName: form.fullName.trim(),
-      phone: form.phone.trim(),
-      email: form.email.trim() || undefined,
-      serviceRequired: form.serviceRequired,
-      location: form.location.trim(),
-      description: form.description.trim(),
-    });
+    setIsSubmitting(true);
 
-    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-    setStatus(
-      "Opening WhatsApp with your inquiry details. Please send the message to complete your request.",
-    );
+    try {
+      const result = await submitInquiry({
+        fullName: form.fullName.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim() || undefined,
+        serviceRequired: form.serviceRequired,
+        location: form.location.trim(),
+        description: form.description.trim(),
+        website: form.website,
+      });
+
+      if (result.ok) {
+        setStatusTone("success");
+        setStatus(result.message);
+        setForm(initialState);
+        setErrors({});
+      } else {
+        setStatusTone("error");
+        setStatus(result.message);
+        if (result.fieldErrors) {
+          setErrors(result.fieldErrors);
+        }
+      }
+    } catch {
+      setStatusTone("error");
+      setStatus(
+        "Something went wrong while sending your inquiry. Please call or WhatsApp us instead.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -115,12 +144,7 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field
-          label="Phone Number"
-          id="phone"
-          required
-          error={errors.phone}
-        >
+        <Field label="Phone Number" id="phone" required error={errors.phone}>
           <input
             id="phone"
             name="phone"
@@ -227,23 +251,56 @@ export function ContactForm() {
         />
       </Field>
 
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={(event) =>
+            setForm((current) => ({ ...current, website: event.target.value }))
+          }
+        />
+      </div>
+
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center rounded-md bg-orange px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#d9781b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 sm:w-auto"
+        disabled={isSubmitting}
+        className="inline-flex w-full items-center justify-center rounded-md bg-orange px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#d9781b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
-        Submit Inquiry via WhatsApp
+        {isSubmitting ? "Sending..." : "Submit Inquiry"}
       </button>
 
       {status ? (
-        <p className="text-sm leading-relaxed text-muted" role="status">
+        <p
+          className={`text-sm leading-relaxed ${
+            statusTone === "success"
+              ? "text-green-700"
+              : statusTone === "error"
+                ? "text-red-600"
+                : "text-muted"
+          }`}
+          role="status"
+        >
           {status}
         </p>
       ) : (
         <p className="text-sm leading-relaxed text-muted">
-          This form opens WhatsApp with your details pre-filled. No backend
-          submission is used in this phase.
+          Your inquiry is sent to our team by email. For urgent help, use Call
+          or WhatsApp.
         </p>
       )}
+
+      <p className="text-xs leading-relaxed text-muted">
+        By submitting, you agree we may use your details to respond to this
+        inquiry. Read our{" "}
+        <Link href="/privacy" className="font-semibold text-blue hover:text-navy">
+          Privacy Notice
+        </Link>
+        .
+      </p>
     </form>
   );
 }
@@ -265,12 +322,13 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
+      <label
+        htmlFor={id}
+        className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy"
+      >
         <span>{label}</span>
         {required ? <span className="text-orange">*</span> : null}
-        {hint ? (
-          <span className="font-normal text-muted">({hint})</span>
-        ) : null}
+        {hint ? <span className="font-normal text-muted">({hint})</span> : null}
       </label>
       {children}
       {error ? (
