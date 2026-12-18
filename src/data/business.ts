@@ -5,9 +5,9 @@ export const business = {
     "Drain Blockage Specialist provides professional plumbing, drain unblocking, high-pressure water jetting, and drainage maintenance services across Kuala Lumpur and surrounding areas in Selangor, Malaysia.",
   shortDescription:
     "Professional plumbing and drainage solutions for homes and businesses across Kuala Lumpur and Selangor.",
-  phoneDisplay: "+60 18-368 1540",
-  phoneTel: "+60183681540",
-  whatsappNumber: "60183681540",
+  phoneDisplay: "+60 17-466 8207",
+  phoneTel: "+60174668207",
+  whatsappNumber: "60174668207",
   email: "DBSpecialist.kl@gmail.com",
   facebook: "https://www.facebook.com/share/14v8bJXUdpn/",
   location: "Kuala Lumpur, Malaysia",
